@@ -36,6 +36,11 @@ public class ClientEntrypoint implements ClientModInitializer {
 			particles.register(KeeperWispsParticles.glint(variant), sprites -> new GlintParticle.Provider(sprites, variant.getColor()));
 			particles.register(KeeperWispsParticles.spark(variant), sprites -> new SparkParticle.Provider(sprites, variant.getColor()));
 		}
+		//? if >=26.1 {
+		ParticleProviderRegistry.getInstance().register(KeeperWispsParticles.ITEM, new WispItemParticle.Provider());
+		//?} else {
+		/*ParticleFactoryRegistry.getInstance().register(KeeperWispsParticles.ITEM, new WispItemParticle.Provider());
+		*///?}
 	}
 
 }
@@ -67,6 +72,7 @@ public class ClientEntrypoint {
 				event.registerSpriteSet(KeeperWispsParticles.glint(variant), sprites -> new GlintParticle.Provider(sprites, variant.getColor()));
 				event.registerSpriteSet(KeeperWispsParticles.spark(variant), sprites -> new SparkParticle.Provider(sprites, variant.getColor()));
 			}
+			event.registerSpecial(KeeperWispsParticles.ITEM, new WispItemParticle.Provider());
 		});
 	}
 
@@ -97,6 +103,7 @@ public class ClientEntrypoint {
 				event.registerSpriteSet(KeeperWispsParticles.glint(variant), sprites -> new GlintParticle.Provider(sprites, variant.getColor()));
 				event.registerSpriteSet(KeeperWispsParticles.spark(variant), sprites -> new SparkParticle.Provider(sprites, variant.getColor()));
 			}
+			event.registerSpecial(KeeperWispsParticles.ITEM, new WispItemParticle.Provider());
 		});
 	}
 

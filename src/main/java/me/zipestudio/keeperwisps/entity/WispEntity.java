@@ -289,6 +289,7 @@ public class WispEntity extends PathfinderMob {
 			return true;
 		}
 		this.setHealth(0.0F);
+		this.playSound(this.getDeathSound(), this.getSoundVolume(), this.getVoicePitch());
 		this.die(this.damageSources().playerAttack(player));
 		return true;
 	}

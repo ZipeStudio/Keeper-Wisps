@@ -21,6 +21,7 @@ public class CommonEntrypoint implements ModInitializer {
 			Registry.register(BuiltInRegistries.PARTICLE_TYPE, KeeperWispsParticles.glintId(variant), KeeperWispsParticles.glint(variant));
 			Registry.register(BuiltInRegistries.PARTICLE_TYPE, KeeperWispsParticles.sparkId(variant), KeeperWispsParticles.spark(variant));
 		}
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, KeeperWispsParticles.ITEM_ID, KeeperWispsParticles.ITEM);
 		KeeperWispsSounds.getSounds().forEach((id, sound) -> Registry.register(BuiltInRegistries.SOUND_EVENT, id, sound));
 	}
 }
@@ -47,6 +48,7 @@ public class CommonEntrypoint {
 					helper.register(KeeperWispsParticles.glintId(variant), KeeperWispsParticles.glint(variant));
 					helper.register(KeeperWispsParticles.sparkId(variant), KeeperWispsParticles.spark(variant));
 				}
+				helper.register(KeeperWispsParticles.ITEM_ID, KeeperWispsParticles.ITEM);
 			});
 			event.register(Registries.SOUND_EVENT, helper -> KeeperWispsSounds.getSounds().forEach(helper::register));
 		});
@@ -82,6 +84,7 @@ public class CommonEntrypoint {
 					helper.register(KeeperWispsParticles.glintId(variant), KeeperWispsParticles.glint(variant));
 					helper.register(KeeperWispsParticles.sparkId(variant), KeeperWispsParticles.spark(variant));
 				}
+				helper.register(KeeperWispsParticles.ITEM_ID, KeeperWispsParticles.ITEM);
 			});
 			event.register(Registries.SOUND_EVENT, helper -> KeeperWispsSounds.getSounds().forEach(helper::register));
 		});

@@ -16,7 +16,6 @@ public final class WispEffects {
 
 	private static final double GLINT_SPEED = 0.09D;
 	private static final double GLINT_START_RADIUS = 0.45D;
-	private static final int ITEM_PARTICLES_PER_STACK = 4;
 	private static final double SPARK_RISE = 0.035D;
 	private static final double SPARK_SPREAD = 0.012D;
 	private static final double SPARK_RADIUS = 0.35D;
@@ -73,22 +72,18 @@ public final class WispEffects {
 		}
 	}
 
-	public static void itemTrail(WispEntity wisp, Player player, ItemStack stack) {
+	public static void itemPickup(WispEntity wisp, Player player, ItemStack stack) {
 		if (!(wisp.level() instanceof ServerLevel level)) {
 			return;
 		}
-		Vec3 from = center(wisp);
-		Vec3 toPlayer = player.position().add(0.0D, player.getBbHeight() * 0.6D, 0.0D).subtract(from);
+		Vec3 from = center(wisp).add(wisp.getRandom().nextGaussian() * 0.1D, wisp.getRandom().nextGaussian() * 0.1D, wisp.getRandom().nextGaussian() * 0.1D);
+		Vec3 toPlayer = player.position().add(0.0D, player.getBbHeight() * 0.55D, 0.0D).subtract(from);
 		//? if >=26.1 {
-		ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack));
+		ItemParticleOption particle = new ItemParticleOption(KeeperWispsParticles.ITEM, ItemStackTemplate.fromNonEmptyStack(stack));
 		//?} else {
-		/*ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, stack);
+		/*ItemParticleOption particle = new ItemParticleOption(KeeperWispsParticles.ITEM, stack.copyWithCount(1));
 		*///?}
-		for (int i = 0; i < ITEM_PARTICLES_PER_STACK; i++) {
-			Vec3 velocity = toPlayer.scale(0.1D + wisp.getRandom().nextDouble() * 0.04D)
-					.add(wisp.getRandom().nextGaussian() * 0.02D, 0.1D + wisp.getRandom().nextDouble() * 0.05D, wisp.getRandom().nextGaussian() * 0.02D);
-			level.sendParticles(particle, from.x, from.y, from.z, 0, velocity.x, velocity.y, velocity.z, 1.0D);
-		}
+		level.sendParticles(particle, from.x, from.y, from.z, 0, toPlayer.x, toPlayer.y, toPlayer.z, 1.0D);
 	}
 
 	private static Vec3 center(WispEntity wisp) {

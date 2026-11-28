@@ -1,7 +1,6 @@
-v1.0.2:
+v1.0.3:
 ### Changes
-- Added a config option `require_eye_contact` to take items without long eye contact
-- Looking slightly away for a moment no longer resets the eye contact
+- New particle (Items now fly from the Wisp into you like when picking them up)
 ### Fixes
-- Fixed Wisps not dying from a punch with some mods installed
-- Fixed eye contact working when looking past a Wisp or from too far away
+- Fixed Wisps not playing the death sound when punched
+- Fixed getting kicked from the world when taking items from a Wisp

@@ -80,7 +80,7 @@ public class WispInventory {
 			if (stack.isEmpty()) {
 				continue;
 			}
-			WispEffects.itemTrail(this.wisp, player, stack);
+			WispEffects.itemPickup(this.wisp, player, stack);
 			this.items.set(i, ItemStack.EMPTY);
 			AccessorySlot accessorySlot = this.accessorySlots.remove(i);
 			if (i < this.row.size() && this.row.get(inventory, i).isEmpty()) {
